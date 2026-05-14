@@ -1,0 +1,98 @@
+{
+  "client_name": "Akron Public Schools",
+  
+  "input_columns": [
+    "Date",
+    "Company Name", 
+    "Type",
+    "SSN",
+    "Last Name",
+    "First Name",
+    "Middle Name",
+    "Address 1",
+    "Address 2",
+    "City",
+    "State",
+    "Zip",
+    "Gender",
+    "Birthdate",
+    "Hire Date"
+  ],
+  
+  "use_only_specified_columns": false,
+  
+  "dependent_column": "Type",
+  "dependent_values": ["Dependent", "Spouse", "Child"],
+  
+  "name_split_rule": null,
+  
+  "mappings": {
+    "SSN": "SSN",
+    "ClientName": "Company Name",
+    "ClientDivisionName": "Company Name",
+    "FirstName": "First Name",
+    "LastName": "Last Name",
+    "Address1": "Address 1",
+    "Address2": "Address 2",
+    "City": "City",
+    "StateOrProvince": "State",
+    "PostalCode": "Zip",
+    "Sex": "Gender",
+    "HireDate": "Hire Date"
+  },
+  
+  "transformations": {
+    "SSN": {
+      "source_column": "SSN",
+      "function": "format_ssn"
+    },
+    "MiddleInitial": {
+      "source_column": "Middle Name",
+      "function": "get_first_character"
+    },
+    "HireDate": {
+      "source_column": "Hire Date",
+      "function": "standardize_dates"
+    },
+    "StateOrProvince": {
+      "source_column": "State",
+      "function": "capitalize_properly",
+      "field_type": "state"
+    }
+  },
+  
+  "fixed_values": {
+    "IndividualIdentifier": "",
+    "Salutation": "",
+    "Email": "",
+    "Phone": "",
+    "Phone2": "",
+    "Country": "",
+    "UsesFamilyInAddress": "FALSE",
+    "HasWaivedAllCoverage": "FALSE",
+    "SendGRNotice": "TRUE",
+    "DefaultLetterLanguage": "English"
+  },
+  
+  "valid_values": {
+    "Sex": ["M", "F", "U"],
+    "State": ["OH", "PA", "WV", "MI", "IN", "KY"]
+  },
+  
+  "output_record_types": {
+    "version": {
+      "identifier": "[VERSION]",
+      "value": "1"
+    },
+    "npm": {
+      "identifier": "[NPM]",
+      "columns": [
+        "SSN", "IndividualIdentifier", "ClientName", "ClientDivisionName",
+        "FirstName", "MiddleInitial", "LastName", "Salutation", "Email",
+        "Phone", "Phone2", "Address1", "Address2", "City", "StateOrProvince",
+        "PostalCode", "Country", "Sex", "UsesFamilyInAddress",
+        "HasWaivedAllCoverage", "SendGRNotice", "HireDate", "DefaultLetterLanguage"
+      ]
+    }
+  }
+}

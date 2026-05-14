@@ -1,0 +1,186 @@
+{
+  "client_name": "Akron Public Schools",
+  
+  "input_columns": [
+    "Date",
+    "Company Name",
+    "PQB Type",
+    "Employee SSN",
+    "PQB SSN",
+    "Last Name",
+    "First Name",
+    "Middle Name",
+    "Address 1",
+    "Address 2",
+    "City",
+    "State",
+    "Zip",
+    "Dependent Alternate Address 1",
+    "Dependent Alternate Address 2",
+    "Dependent Alternate City",
+    "Dependent Alternate State",
+    "Dependent Alternate Zip",
+    "Gender",
+    "Hire Date",
+    "Employee Termination Date",
+    "Birth Date",
+    "Sponsor",
+    "Benefit",
+    "Plan",
+    "Coverage",
+    "Monthly Carrier Premium",
+    "Coverage Termination Date",
+    "Coverage Termination Reason",
+    "Employment Termination Type",
+    "Employee Life Event Date"
+  ],
+
+  "column_mappings": {
+    "SSN": "PQB SSN",
+    "EventType": "Coverage Termination Reason",
+    "EventDate": "Coverage Termination Date",
+    "PlanName": "Plan",
+    "CoverageLevel": "Coverage",
+    "Relationship": "PQB Type",
+    "FirstName": "First Name",
+    "LastName": "Last Name",
+    "MiddleName": "Middle Name",
+    "Address1": "Address 1",
+    "Address2": "Address 2",
+    "City": "City",
+    "State": "State",
+    "Zip": "Zip",
+    "DOB": "Birth Date",
+    "Sex": "Gender",
+    "HireDate": "Hire Date",
+    "TerminationDate": "Coverage Termination Date",
+    "Phone": "Phone",
+    "Email": "Email",
+    "MonthlyPremium": "Monthly Carrier Premium"
+  },
+
+  "use_only_specified_columns": false,
+  
+  "input_format": "multi_row",
+  
+  "forward_fill_columns": [
+    "Employee SSN",
+    "PQB SSN",
+    "Last Name",
+    "First Name",
+    "Middle Name",
+    "Address 1",
+    "Address 2",
+    "City",
+    "State",
+    "Zip",
+    "Gender",
+    "Hire Date",
+    "Employee Termination Date",
+    "Birth Date",
+    "Coverage Termination Date",
+    "Coverage Termination Reason",
+    "Employee Life Event Date",
+    "Monthly Carrier Premium"
+  ],
+  
+  "grouping_key_column": "Employee SSN",
+  "qb_identification_column": "PQB Type",
+  "qb_identification_value": "EE",
+  "dependent_ssn_column": "PQB SSN",
+  "dependent_id_column": "PQB SSN",
+  
+  "dependent_address_columns": [
+    "Dependent Alternate Address 1",
+    "Dependent Address 1",
+    "DepAddress1"
+  ],
+  
+  "translations": {
+    "plan_translations": {
+      "Delta Buy-Up Dental Plan": "Delta Dental Basic Plan",
+      "Flexible Spending Account": "Flexible Spending",
+      "Medical HMO Plan": "Medical HMO",
+      "Dental PPO": "Delta Dental"
+    },
+    
+    "coverage_translations": {
+      "Employee Only": "EE",
+      "Employee + Spouse": "EE+SPOUSE",
+      "Employee + Child": "EE+CHILD",
+      "Employee + Children": "EE+CHILDREN",
+      "Employee + Family": "EE+FAMILY",
+      "Spouse Only": "SPOUSEONLY",
+      "Spouse + Child": "SPOUSE+CHILD",
+      "Spouse + Children": "SPOUSE+CHILDREN",
+      "Child Only": "CHILDONLY",
+      "Children Only": "CHILDRENONLY"
+    },
+    
+    "event_translations": {
+      "Retirement (COBRA)": "RETIREMENT",
+      "Child becomes ineligible (COBRA)": "INELIGIBLEDEPENDENT",
+      "Subscriber no longer eligible (COBRA)": "LOSSOFELIGIBILITY",
+      "Terminated due to change in employment level (COBRA)": "REDUCTIONINHOURS-STATUSCHANGE",
+      "Termination of Employment (COBRA)": "TERMINATION",
+      "Death (COBRA)": "DEATH",
+      "Divorce/Legal Separation (COBRA)": "DIVORCELEGALSEPARATION",
+      "Medicare (COBRA)": "MEDICARE",
+      "Termed due to LOA (COBRA)": "REDUCTIONINHOURS-ENDOFLEAVE"
+    },
+    
+    "pqb_relationship_mapping": {
+      "EE": "QB",
+      "Spouse": "SPOUSE",
+      "Student": "CHILD",
+      "Child": "CHILD",
+      "Common Law Spouse": "SPOUSE",
+      "Disabled Dependents": "CHILD"
+    }
+  },
+  
+  "logic_rules": {
+    "dependent_events": [
+      "DEATH",
+      "DIVORCELEGALSEPARATION",
+      "INELIGIBLEDEPENDENT",
+      "MEDICARE"
+    ],
+    
+    "date_calculations": {
+      "standard_start_date": "first_day_following_month",
+      "ineligible_dependent_start_date": "first_day_month_after_dob_current_year",
+      "ineligible_dependent_event_date": "dob_current_year",
+      "ineligible_dependent_enrollment_date": "jan_first_previous_year",
+      "other_dependent_event_date": "termination_date",
+      "other_dependent_enrollment_date": "hire_date_or_jan_first_previous_year"
+    },
+    
+    "qb_identification": "standard_with_dependent_event_priority",
+    "fsa_handling": "always_ee_coverage_with_initial_records"
+  },
+  
+  "fsa_rate_column": "Monthly Carrier Premium",
+  "fsa_plan_keywords": ["FSA", "FLEXIBLE SPENDING", "HRA", "HSA"],
+  
+  "fixed_values": {
+    "ClientName": "Akron Public Schools",
+    "ClientDivisionName": "Akron Public Schools"
+  },
+  
+  "valid_values": {
+    "Sex": ["M", "F", "U"],
+    "State": ["OH", "PA", "WV", "MI", "IN", "KY"],
+    "PQB Type": ["EE", "Spouse", "Child", "Student", "Disabled Dependents"]
+  },
+  
+  "valid_output_values": {
+    "Sex": ["M", "F", "U"],
+    "pqb_relationship_mapping": ["QB", "SPOUSE", "CHILD"],
+    "coverage_translations": [
+      "EE", "EE+SPOUSE", "EE+CHILD", "EE+CHILDREN", "EE+FAMILY",
+      "SPOUSEONLY", "SPOUSE+CHILD", "SPOUSE+CHILDREN",
+      "CHILDONLY", "CHILDRENONLY"
+    ]
+  }
+}
