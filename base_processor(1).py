@@ -61,7 +61,11 @@ class BaseProcessor(ABC):
         self.logger.info(f"Attempting to load input file: {filepath}")
 
         try:
-            df = pd.read_csv(filepath)
+            suffix = filepath.suffix.lower()
+            if suffix in ('.xlsx', '.xls'):
+                df = pd.read_excel(filepath)
+            else:
+                df = pd.read_csv(filepath)
         except FileNotFoundError:
             self.logger.error(f"File not found: {filepath}")
             raise FileNotFoundError(f"File not found at {filepath}")
