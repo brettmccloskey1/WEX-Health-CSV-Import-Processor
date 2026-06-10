@@ -1,0 +1,165 @@
+{
+  "client_name": "Toledo Public Schools",
+
+  "input_columns": [
+    "QB SSN",
+    "QB Number",
+    "QB Last Name",
+    "QB First Name",
+    "QB Middle Initial",
+    "QB Gender",
+    "QB DOB",
+    "QB Address Line 1",
+    "QB Address Line 2",
+    "QB City",
+    "QB State",
+    "QB Zip",
+    "QB Country",
+    "QB Home Phone",
+    "QB Smoker",
+    "QB Relationship Code",
+    "Employee SSN",
+    "Employee Number",
+    "Employee Last Name",
+    "Employee First Name",
+    "Employee Middle Initial",
+    "Employ Gender",
+    "Employee DOB",
+    "Employee Is Married",
+    "Employee Hire Date",
+    "Employee Location",
+    "Pay Group",
+    "Employee Job Class",
+    "Employee Work Phone",
+    "Employee Salary",
+    "Employee Email",
+    "QB Type Code",
+    "Qualifying Event Date",
+    "Qualifying Event Code",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date",
+    "Plan Name Code",
+    "Plan Name",
+    "Product Name",
+    "Coverage Level Code",
+    "Coverage Begin Date",
+    "Coverage End Date"
+  ],
+
+  "use_only_specified_columns": false,
+
+  "dependent_column": "QB Relationship Code",
+  "dependent_values": ["SPOUSE", "CHILD", "STUDENT"],
+
+  "name_split_rule": null,
+
+  "mappings": {
+    "SSN": "QB SSN",
+    "IndividualIdentifier": "QB Number",
+    "FirstName": "QB First Name",
+    "LastName": "QB Last Name",
+    "Address1": "QB Address Line 1",
+    "Address2": "QB Address Line 2",
+    "City": "QB City",
+    "StateOrProvince": "QB State",
+    "PostalCode": "QB Zip",
+    "Country": "QB Country",
+    "Sex": "QB Gender",
+    "Phone": "QB Home Phone",
+    "Phone2": "Employee Work Phone",
+    "Email": "Employee Email",
+    "HireDate": "Employee Hire Date"
+  },
+
+  "transformations": {
+    "SSN": {
+      "source_column": "QB SSN",
+      "function": "format_ssn"
+    },
+    "MiddleInitial": {
+      "source_column": "QB Middle Initial",
+      "function": "get_first_character"
+    },
+    "HireDate": {
+      "source_column": "Employee Hire Date",
+      "function": "standardize_dates"
+    },
+    "StateOrProvince": {
+      "source_column": "QB State",
+      "function": "capitalize_properly",
+      "field_type": "state"
+    }
+  },
+
+  "fixed_values": {
+    "ClientName": "Toledo Public Schools",
+    "ClientDivisionName": "Toledo Public Schools",
+    "Salutation": "",
+    "UsesFamilyInAddress": "FALSE",
+    "HasWaivedAllCoverage": "FALSE",
+    "SendGRNotice": "TRUE",
+    "DefaultLetterLanguage": "English"
+  },
+
+  "valid_values": {
+    "Sex": ["M", "F", "U"],
+    "QB Relationship Code": ["EMPLOYEE", "SPOUSE", "CHILD", "STUDENT"]
+  },
+
+  "output_record_types": {
+    "version": {
+      "identifier": "[VERSION]",
+      "value": "1"
+    },
+    "npm": {
+      "identifier": "[NPM]",
+      "columns": [
+        "SSN", "IndividualIdentifier", "ClientName", "ClientDivisionName",
+        "FirstName", "MiddleInitial", "LastName", "Salutation", "Email",
+        "Phone", "Phone2", "Address1", "Address2", "City", "StateOrProvince",
+        "PostalCode", "Country", "Sex", "UsesFamilyInAddress",
+        "HasWaivedAllCoverage", "SendGRNotice", "HireDate", "DefaultLetterLanguage"
+      ]
+    }
+  }
+}
